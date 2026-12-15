@@ -29,7 +29,11 @@ M4FREE is a full-stack movie discovery web application that allows users to expl
 
 ## 📸 Screenshots
 
-Screenshots will be added soon.
+### Homepage
+![M4FREE Homepage](public/images/home.png)
+
+### Movie Cards and Search Results
+![M4FREE Movie Cards](public/images/moviecard.png)
 
 ## ⚙️ Installation and Setup
 
