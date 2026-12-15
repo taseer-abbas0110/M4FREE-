@@ -1,28 +1,90 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Movies4Free</title>
+
+    <meta name="description" content="Discover movies, explore popular films and find your next movie with Movies4Free.">
+
+    <title>M4FREE | Discover Movies</title>
+
     <link rel="stylesheet" href="style.css">
-
 </head>
+
 <body>
-    <div class="nav">
-        <h1>🎬Movies4Free</h1>
 
-    <form>
-        <input type="search" placeholder="Search here..." name="search">
-        <button type="submit">Search</button>
-    </form>
-    </div>
- 
-<div class="movie-container">
-    
-</div>
+    <!-- Navigation -->
+    <header class="nav">
+        <a href="/" class="brand">
+            <span class="brand-icon">🎬</span>
+            <span>M4<span class="brand-highlight">FREE</span></span>
+        </a>
 
+        <form class="search-form">
+            <input
+                type="search"
+                placeholder="Search movies..."
+                name="search"
+                autocomplete="off"
+            >
+            <button type="submit">Search</button>
+        </form>
+    </header>
 
+    <main>
 
-<script src="script.js"></script>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-label">
+                    YOUR NEXT MOVIE STARTS HERE
+                </span>
+
+                <h1>
+                    Discover Your Next
+                    <span>Favourite Movie.</span>
+                </h1>
+
+                <p>
+                    Explore popular films, search for hidden gems
+                    and discover movies worth watching.
+                </p>
+
+                <a href="#movies" class="hero-button">
+                    Explore Movies ↓
+                </a>
+            </div>
+        </section>
+
+        <!-- Movie Collection -->
+        <section class="movies-section" id="movies">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">EXPLORE THE COLLECTION</span>
+                    <h2>Popular <span>Movies</span></h2>
+                </div>
+            </div>
+
+            <div class="movie-container">
+                <!-- Movies loaded through JavaScript -->
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 M4FREE. Movie information powered by TMDB.</p>
+        <p class="footer-note">
+            Streaming links lead to external third-party websites.
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+
 </body>
 </html>

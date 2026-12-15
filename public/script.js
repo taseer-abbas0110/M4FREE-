@@ -1,6 +1,31 @@
-const form = document.querySelector("form");
-const searchInput = document.querySelector("input");
+
+const form = document.querySelector(".search-form");
+const searchInput = document.querySelector('input[name="search"]');
+const searchButton = form.querySelector("button");
 const movieContainer = document.querySelector(".movie-container");
+
+function showLoading(message = "Searching for movies...") {
+    movieContainer.innerHTML = `
+        <div class="loading-message">
+            <div class="loading-spinner"></div>
+            ${message}
+        </div>
+    `;
+}
+
+function scrollToMovies() {
+    setTimeout(() => {
+        const top =
+            movieContainer.getBoundingClientRect().top +
+            window.scrollY -
+            85;
+
+        window.scrollTo({
+            top: top,
+            behavior: "smooth"
+        });
+    }, 100);
+}
 
 async function createMovieCard(movie) {
     if (!movie.poster_path) return;
@@ -12,6 +37,11 @@ async function createMovieCard(movie) {
 
     try {
         const response = await fetch(`/api/movie/${movie.id}`);
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch movie details");
+        }
+
         const movieDetails = await response.json();
 
         div.innerHTML = `
@@ -36,6 +66,7 @@ async function createMovieCard(movie) {
                 alert("Movie not available!");
             }
         });
+
     } catch (error) {
         console.error("Movie details error:", error);
         div.remove();
@@ -43,17 +74,30 @@ async function createMovieCard(movie) {
 }
 
 async function loadHomeMovies() {
+    showLoading("Loading popular movies...");
+
     try {
         const response = await fetch("/api/popular");
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch popular movies");
+        }
+
         const data = await response.json();
 
         movieContainer.innerHTML = "";
 
         if (data.results) {
-            data.results.slice(0, 6).forEach(createMovieCard);
+            await Promise.all(
+                data.results.slice(0, 6).map(createMovieCard)
+            );
         }
+
     } catch (error) {
         console.error("Home movies error:", error);
+
+        movieContainer.innerHTML =
+            "<p class='loading-message'>Unable to load movies. Please try again.</p>";
     }
 }
 
@@ -63,27 +107,53 @@ form.addEventListener("submit", async function(event) {
     const searchValue = searchInput.value.trim();
 
     if (!searchValue) {
-        loadHomeMovies();
+        await loadHomeMovies();
         return;
     }
+
+    searchButton.disabled = true;
+    searchButton.textContent = "Searching...";
+
+    showLoading();
 
     try {
         const response = await fetch(
             `/api/search?query=${encodeURIComponent(searchValue)}`
         );
 
+        if (!response.ok) {
+            throw new Error("Movie search failed");
+        }
+
         const data = await response.json();
 
         movieContainer.innerHTML = "";
 
         if (!data.results || data.results.length === 0) {
-            movieContainer.innerHTML = "<p>No movies found.</p>";
+            movieContainer.innerHTML =
+                "<p class='loading-message'>No movies found. Try another search.</p>";
+
+            scrollToMovies();
             return;
         }
 
-        data.results.slice(0, 6).forEach(createMovieCard);
+        await Promise.all(
+            data.results.slice(0, 6).map(createMovieCard)
+        );
+
+        scrollToMovies();
+
     } catch (error) {
         console.error("Search error:", error);
+
+        movieContainer.innerHTML =
+            "<p class='loading-message'>Something went wrong. Please try again.</p>";
+
+        scrollToMovies();
+
+    } finally {
+        searchButton.disabled = false;
+        searchButton.textContent = "Search";
     }
 });
 
